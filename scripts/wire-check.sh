@@ -7,6 +7,12 @@
 
 set -uo pipefail
 
+# Standalone: bash wire-check.sh --host codex|hermes DIR [ROLE.md]
+if [[ "${1:-}" == "--host" ]]; then
+  shift
+  exec python3 "$(dirname "$0")/host-entry.py" check "$@"
+fi
+
 AGENT_DIR="${1:?Укажи путь к директории агента: ./wire-check.sh /path/to/agent [/path/to/office]}"
 OFFICE_DIR="${2:-}"
 ERRORS=0

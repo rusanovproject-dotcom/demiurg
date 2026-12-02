@@ -1,6 +1,6 @@
 # Субагенты Demiurg — Индекс
 
-Одна строка на файл. Канон «кто когда с какой моделью» — таблица в `skills/build/SKILL.md`
+Одна строка на файл. Канон «кто когда с какой моделью» — таблица в `skills/build/office-build.md`
 § Субагенты; детальные спеки — `skills/build/references/subagent-specs.md`.
 
 - `knowledge-miner.md` — сбор знаний из workspace до сборки

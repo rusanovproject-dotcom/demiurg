@@ -1,6 +1,6 @@
 # Quality Gates — Критерии перехода
 
-## Ядро процесса (каждый агент)
+## Офисные агенты Claude (SINGLE и TEAM)
 
 | Этап | Условие перехода | Блокер? |
 |------|-----------------|---------|
@@ -9,7 +9,7 @@
 | Adopt → Knowledge | S/A-находки установлены и внесены в карту инструментов (или отклонены с причиной) | Да |
 | Knowledge → Build | Miner score ≥ 5 по 5 критериям | Да (score < 5 = СТОП) |
 | Build → Validate | validate-agent.sh PASS (0 errors), обёртка `.claude/agents/` создана | Да |
-| Validate → Wire | Validator ≥ 80 И behavior-eval 3/3 (smoke + discovery + recall) | Нет (iterate) / eval провален = СТОП |
+| Validate → Wire | Validator ≥ 80 и полный VALIDATE из `../office-build.md` (тесты 1–6, включая отдельную задачу роли) | Нет (iterate) / eval провален = СТОП |
 | Wire → Done | Обёртка в `.claude/agents/` корня офиса, агент позвался по имени из чистой сессии (ТГ-only: принятый DEPLOY-HANDOFF-бриф) | Да |
 | Iterate | Макс 2 раунда, delta < 5 → стоп | Hardcoded |
 
@@ -50,7 +50,7 @@
 | Team → Scout/Adopt | Таблица утверждена, нет пересечений |
 | Scout/Adopt → Knowledge Mining | Досье по доменам команды, S/A установлено |
 | Knowledge → Build | ВСЕ агенты Miner score ≥ 5 |
-| Build → Wiring | Все агенты Validator ≥ 80 И behavior-eval пройден у каждого |
+| Build → Wiring | Каждый агент прошёл Validate → Wire из таблицы выше |
 | Wiring → Soul | DRY-RUN 3/3 pass |
 | Soul → Onboarding | Антиклон pass, характеры утверждены |
 | Onboarding → Complete | quick-start + user-guide + First Contact |

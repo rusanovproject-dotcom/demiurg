@@ -1,6 +1,6 @@
 # Wizard Phases — TEAM режим (7+2 фаз)
 
-Детали каждой фазы для режима TEAM. Ядро: `../SKILL.md`
+Детали каждой фазы для режима TEAM. Ядро: `../office-build.md`
 
 ## Прогресс-бар (показывай перед КАЖДОЙ фазой)
 
@@ -71,8 +71,8 @@
 3. Builder создаёт CLAUDE.md + skills/
 4. validate-agent.sh → Validator
 5. Score < 80 → Refiner → re-validate (макс 2 раунда)
-6. Behavior-eval (smoke + discovery + recall, `references/behavior-eval.md`) + обёртка
-   `.claude/agents/<name>.md` — цикл на агента тот же, что в SINGLE (scout/adopt — Фаза 3.5)
+6. Пройди полный VALIDATE из `../office-build.md` (тесты 1–6) для каждой роли. Запиши результаты и причины неприменимости.
+7. Проверь вызов каждого офисного субагента через `.claude/agents/<name>.md` в новой сессии перед общим WIRING.
 
 ## Фаза 5 — WIRING + GRAND REVEAL
 
